@@ -6,6 +6,7 @@ const equation = []
 /*-------------------------------- Variables --------------------------------*/
 
 let result = 0
+let operator = ''
 
 /*------------------------ Cached Element References ------------------------*/
 
@@ -22,29 +23,28 @@ const addToDisplay = (num) => {
 }
 
 const addToEquation = () => {
-    const addNum = currentDisplay.join('')
-    equation.push(addNum)
+    //const addNum = currentDisplay.join('')
+    equation.push(currentDisplay.join(''))
     // console.log(equation)
 }
 
-const add = (num1, num2) => {
-    return num1 + num2
-}
-
-const subtract = (num1, num2) => {
-    return num1 - num2
-}
-
-const multiply = (num1, num2) => {
-    return num1 * num2
-}
-
-const divide = (num1, num2) => {
-    return num1 / num2
-}
-
-const equals = () => {
-    return result
+const equals = (operator) => {
+    if (operator === '+') {
+        result = Number.parseInt(equation[0]) + Number.parseInt(equation[1])
+        console.log(result)
+    } else if (operator === '-') {
+        result = Number.parseInt(equation[0]) - Number.parseInt(equation[1])
+        console.log(result)
+    } else if (operator === '*') {
+        result = Number.parseInt(equation[0]) * Number.parseInt(equation[1])
+        console.log(result)
+    } else if (operator === '/') {
+        result = Number.parseInt(equation[0]) / Number.parseInt(equation[1])
+        console.log(result)
+    }
+    
+    console.log(equation)
+    display.innerText = result
 }
 
 const emptyDisplay = () => {
@@ -73,14 +73,24 @@ buttons.forEach((button) => {
 
     if (event.target.classList.contains('number')) {
         addToDisplay(event.target.innerText)
-        
+        console.log(currentDisplay)
     }
 
     if (event.target.classList.contains('operator')){
         //add currentdisplay to equation and empty the current display.
-        addToEquation()
+        if (equation.length > 2){
+            equation.shift()
+            addToEquation()
+        } else {
+            addToEquation()
+        }
+        
         emptyDisplay()
-  
+        
+
+        operator = event.target.innerText
+        //get second number
+    
         if (event.target.innerText === 'C') {
             clear()
             display.textContent = ''
@@ -90,7 +100,11 @@ buttons.forEach((button) => {
         console.log(equation)  
     }
 
-
+    if (event.target.classList.contains('equals')) {
+        addToEquation()
+        equals(operator)
+        emptyDisplay()
+    }
 
   });
 });
