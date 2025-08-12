@@ -6,7 +6,7 @@ const equation = []
 /*-------------------------------- Variables --------------------------------*/
 
 let result = 0
-let operator = ''
+let currentOperator = ''
 
 /*------------------------ Cached Element References ------------------------*/
 
@@ -40,18 +40,19 @@ const addToEquation = () => {
 const equals = (operator) => {
     if (operator === '+') {
         result = Number.parseInt(equation[0]) + Number.parseInt(equation[1])
-        console.log(result)
+        
     } else if (operator === '-') {
         result = Number.parseInt(equation[0]) - Number.parseInt(equation[1])
-        console.log(result)
+        
     } else if (operator === '*') {
         result = Number.parseInt(equation[0]) * Number.parseInt(equation[1])
-        console.log(result)
+        
     } else if (operator === '/') {
         result = Number.parseInt(equation[0]) / Number.parseInt(equation[1])
-        console.log(result)
+        
     }
-
+    
+    console.log(result)
     console.log('the numbers in the equation are', equation)
     display.innerText = result
 }
@@ -68,7 +69,7 @@ const clear = () => {
         equation.pop()
     }
 
-    operator = ''
+    currentOperator = ''
     result = 0
 }
 
@@ -85,7 +86,7 @@ buttons.forEach((button) => {
         addToDisplay(event.target.innerText)
         console.log(currentDisplay)
 
-        if (operator === '=') {
+        if (currentOperator === '=') {
             clear()
         }
     }
@@ -93,16 +94,30 @@ buttons.forEach((button) => {
     // this is what happens when you click an operator
     if (event.target.classList.contains('operator')){
         
-        
 
         if (currentDisplay.length === 0) {
             emptyDisplay()
         } else {
             addToEquation()
+            
+            if (!(currentOperator === '=' || currentOperator === '') && (equation.length === 2)) {
+                console.log(currentOperator)
+                console.log('the numbers in the equation are', equation) 
+                equals(currentOperator)
+                equation.push(result)
+                // addToEquation()
+                // emptyDisplay()
+            }
+                
             emptyDisplay()
+
+
+                                
         }
-      
-        operator = event.target.innerText
+        currentOperator = event.target.innerText
+
+
+        
          
         // this makes the 'C' operator button clear everything.
         if (event.target.innerText === 'C') {
@@ -111,8 +126,8 @@ buttons.forEach((button) => {
             display.textContent = '0'
 
         }
-        console.log(currentDisplay)
-        console.log('the numbers in the equation are', equation)  
+        // console.log(currentDisplay)
+        console.log(result)  
     }
 
     // this is what happens when you click the equals
@@ -121,10 +136,10 @@ buttons.forEach((button) => {
         addToEquation()    
         console.log(result)
         console.log(equation)
-        console.log(operator)    
-        equals(operator)
+        console.log(currentOperator)    
+        equals(currentOperator)
         emptyDisplay()
-        operator = '='
+        currentOperator = '='
     }
 
   });
