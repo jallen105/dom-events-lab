@@ -21,6 +21,12 @@ const addToDisplay = (num) => {
     display.textContent = currentDisplay.join('')
 }
 
+const addToEquation = () => {
+    const addNum = currentDisplay.join('')
+    equation.push(addNum)
+    // console.log(equation)
+}
+
 const add = (num1, num2) => {
     return num1 + num2
 }
@@ -37,9 +43,22 @@ const divide = (num1, num2) => {
     return num1 / num2
 }
 
-const clear = () => {
+const equals = () => {
+    return result
+}
+
+const emptyDisplay = () => {
     while (currentDisplay.length > 0) {
         currentDisplay.pop()
+    }
+}
+
+const clear = () => {
+
+    emptyDisplay()
+
+    while (equation.length > 0) {
+        equation.pop()
     }
 
     result = 0
@@ -54,14 +73,24 @@ buttons.forEach((button) => {
 
     if (event.target.classList.contains('number')) {
         addToDisplay(event.target.innerText)
+        
     }
 
-    if (event.target.classList.contains('operator'))
+    if (event.target.classList.contains('operator')){
+        //add currentdisplay to equation and empty the current display.
+        addToEquation()
+        emptyDisplay()
+  
+        if (event.target.innerText === 'C') {
+            clear()
+            display.textContent = ''
 
-    if (event.target.innerText === 'C') {
-        clear()
-        display.textContent = ''
+        }
+        console.log(currentDisplay)
+        console.log(equation)  
     }
+
+
 
   });
 });
